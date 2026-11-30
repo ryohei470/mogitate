@@ -1,18 +1,12 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>商品登録 - もぎたて</title>
-    　
+@extends('layouts.app')
+
+@section('title', '商品登録 - もぎたてフルーツショップ')
+
+@section('css')
     <link rel="stylesheet" href="{{ asset('css/register.css') }}" />
-</head>
+@endsection
 
-<body>
-    <header class="header">
-        <a href="/products" class="header-logo">mogitate</a>
-    </header>
-
+@section('content')
     <div class="container">
         <h1 class="page-title">商品登録</h1>
 
@@ -123,5 +117,4 @@
             }
         });
     </script>
-</body>
-</html>
+@endsection

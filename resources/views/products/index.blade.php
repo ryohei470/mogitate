@@ -1,17 +1,12 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>商品一覧 - もぎたてフルーツショップ</title>
+@extends('layouts.app')
+
+@section('title', '商品一覧 - もぎたてフルーツショップ')
+
+@section('css')
     <link rel="stylesheet" href="{{ asset('css/index.css') }}" />
-</head>
+@endsection
 
-<body>
-    <header class="header">
-        <a href="/products" class="header-logo">mogitate</a>
-    </header>
-
+@section('content')
     <div class="main-container">
         <div class="top-bar">
             <h1 class="page-title">
@@ -25,7 +20,6 @@
         </div>
 
         <div class="shop-layout">
-            <!-- 左側：検索・並び替えエリア -->
             <div class="search-sidebar">
                 <form action="/products/search" method="GET">
                     <div class="form-group">
@@ -57,7 +51,6 @@
                     <button type="submit" class="search-btn">検索</button>
                 </form>
 
-                <!-- 並び替え中のタグ表示 -->
                 @if (request('sort') === 'high' || request('sort') === 'low')
                     <div class="sort-tag">
                         <span>{{ request('sort') === 'high' ? '高い順に表示' : '低い順に表示' }}</span>
@@ -66,7 +59,6 @@
                 @endif
             </div>
 
-            <!-- 右側：商品一覧とページネーション -->
             <div class="product-main">
                 <div class="product-grid">
                     @foreach ($products as $product)
@@ -75,7 +67,7 @@
                                 <img
                                     src="{{ asset('storage/' . $product->image) }}"
                                     alt="{{ $product->name }}"
-                                    style="width: 100%; height: 100%; object-fit: cover"
+                                    class="product-image"
                                 />
                             </div>
                             <div class="product-info">
@@ -86,10 +78,8 @@
                     @endforeach
                 </div>
 
-                <!-- ページ送りボタン -->
                 <div class="pagination-wrap">{{ $products->links('pagination::bootstrap-4') }}</div>
             </div>
         </div>
     </div>
-</body>
-</html>
+@endsection

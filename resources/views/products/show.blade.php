@@ -1,28 +1,20 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{{ $product->name }} の詳細・編集 - もぎたて</title>
-    　　
+@extends('layouts.app')
+
+@section('title', '商品詳細 - もぎたてフルーツショップ')
+
+@section('css')
     <link rel="stylesheet" href="{{ asset('css/show.css') }}" />
-</head>
+@endsection
 
-<body>
-    <header class="header">
-        <a href="/products" class="header-logo">mogitate</a>
-    </header>
-
+@section('content')
     <div class="container">
         <div class="breadcrumb"><a href="/products">商品一覧</a> > {{ $product->name }}</div>
 
-        <!-- 更新フォーム（PG03） -->
         <form action="/products/{{ $product->id }}/update" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PATCH')
 
             <div class="edit-layout">
-                <!-- 左側：商品画像とファイル選択 -->
                 <div class="image-section">
                     <img
                         id="previewImage"
@@ -36,7 +28,6 @@
                     @enderror
                 </div>
 
-                <!-- 右側：商品名・値段・季節 -->
                 <div class="form-section">
                     <div class="form-group">
                         <label class="title">商品名</label>
@@ -76,7 +67,6 @@
                 </div>
             </div>
 
-            <!-- 下部：商品説明 -->
             <div class="form-group description-section">
                 <label class="title">商品説明</label>
                 <textarea name="description" rows="5">{{ old('description', $product->description) }}</textarea>
@@ -85,14 +75,12 @@
                 @enderror
             </div>
 
-            <!-- 戻る・変更を保存ボタン -->
             <div class="button-area">
                 <a href="/products" class="btn-back">戻る</a>
                 <button type="submit" class="btn-submit">変更を保存</button>
             </div>
         </form>
 
-        <!-- 削除ボタン（PG06） -->
         <form
             action="/products/{{ $product->id }}/delete"
             method="POST"
@@ -105,7 +93,6 @@
         </form>
     </div>
 
-    <!-- 新しい画像を選択したときに即座にプレビューを切り替えるスクリプト -->
     <script>
         document.getElementById('imageInput').addEventListener('change', function (event) {
             const file = event.target.files[0];
@@ -120,5 +107,4 @@
             }
         });
     </script>
-</body>
-</html>
+@endsection
