@@ -31,7 +31,7 @@
                     <label class="form-label">値段</label>
                     <span class="required-badge">必須</span>
                 </div>
-                <input type="number" name="price" value="{{ old('price') }}" placeholder="値段を入力" />
+                <input type="text" name="price" value="{{ old('price') }}" placeholder="値段を入力" />
                 @error('price')
                     <p class="error-message">{{ $message }}</p>
                 @enderror

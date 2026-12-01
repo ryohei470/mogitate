@@ -39,7 +39,7 @@
 
                     <div class="form-group">
                         <label class="title">値段</label>
-                        <input type="number" name="price" value="{{ old('price', $product->price) }}" />
+                        <input type="text" name="price" value="{{ old('price', $product->price) }}" />
                         @error('price')
                             <p class="error-message">{{ $message }}</p>
                         @enderror
@@ -81,15 +81,8 @@
             </div>
         </form>
 
-        <form
-            action="/products/{{ $product->id }}/delete"
-            method="POST"
-            class="delete-form"
-            onsubmit="return confirm('本当にこの商品を削除しますか？');"
-        >
-            @csrf
-            @method('DELETE')
-            <button type="submit" class="btn-delete" title="削除">🗑️</button>
+        <form action="/products/{{ $product->id }}/delete" method="POST" class="delete-form" @csrf @method('DELETE')
+        <button type="submit" class="btn-delete" title="削除">🗑️</button>
         </form>
     </div>
 
