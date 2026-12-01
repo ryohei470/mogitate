@@ -71,7 +71,7 @@
                                 />
                             </div>
                             <div class="product-info">
-                                <h3 class="product-name">{{ $product->name }}</h3>
+                                <h2 class="product-name">{{ $product->name }}</h2>
                                 <p class="product-price">¥{{ $product->price }}</p>
                             </div>
                         </a>

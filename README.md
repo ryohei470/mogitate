@@ -51,9 +51,37 @@ docker run --rm \
 
 ## ER図
 
-![ER図](er.png)
+```mermaid
+erDiagram
+    products ||--|{ product_season : ""
+    seasons ||--o{ product_season : ""
 
-## コードフォーマット（Laravel Pint）
+    products {
+        bigint id PK
+        varchar name
+        int price
+        varchar image
+        text description
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    seasons {
+        bigint id PK
+        varchar name
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    product_season {
+        bigint id PK
+        bigint product_id FK
+        bigint season_id FK
+        timestamp created_at
+        timestamp updated_at
+    }
+```
+
 
 VSCode以外のエディタを使用している場合など、以下のコマンドでPHPおよびBladeファイルの自動整形を実行できます。
 
